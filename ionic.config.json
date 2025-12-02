@@ -1,0 +1,7 @@
+{
+  "name": "Prueba_ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
