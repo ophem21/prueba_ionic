@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar class="toolbar-pink">
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding login-page">
+  <div class="login-container">
+    <h1 class="app-title">Bienvenida ✨</h1>
+    <p class="subtitle">Inicia sesión para continuar</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <ion-item class="input-item">
+        <ion-label position="floating">Usuario</ion-label>
+        <ion-input type="text" formControlName="username"></ion-input>
+      </ion-item>
+      <div *ngIf="username?.touched && username?.invalid" class="error-msg">
+        <small>El usuario es requerido.</small>
+      </div>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input type="password" formControlName="password"></ion-input>
+      </ion-item>
+      <div *ngIf="password?.touched && password?.invalid" class="error-msg">
+        <small *ngIf="password?.errors?.['required']">
+          La contraseña es requerida.
+        </small>
+        <small *ngIf="password?.errors?.['minlength']">
+          Debe tener al menos 4 caracteres.
+        </small>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="login-button"
+        type="submit"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Ingresando...' : 'Entrar' }}
+      </ion-button>
+
+      <p *ngIf="errorMessage" class="error-msg general-error">
+        {{ errorMessage }}
+      </p>
+    </form>
+  </div>
+</ion-content>
